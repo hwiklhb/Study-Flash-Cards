@@ -66,6 +66,33 @@ document.getElementById('createDeckBtn').onclick = ()=>{
   saveData(data); renderDecks();
 };
 
+document.getElementById('editBtn').onclick = ()=>{
+  const card = currentDeck.cards[currentCardIndex];
+  if(card){
+    const newFront = prompt('Front:', card.front);
+    const newBack = prompt('Back:', card.back);
+    if(newFront !== null && newBack !== null){
+      card.front = newFront.trim();
+      card.back = newBack.trim();
+      saveData(data);
+      renderCard();
+    }
+  }
+};
+
+document.getElementById('deleteBtn').onclick = ()=>{
+  const card = currentDeck.cards[currentCardIndex];
+  if(card && confirm('Delete this card?')){
+    currentDeck.cards.splice(currentCardIndex, 1);
+    saveData(data);
+    renderDecks();
+    if(currentCardIndex >= currentDeck.cards.length){
+      currentCardIndex = Math.max(0, currentCardIndex - 1);
+    }
+    renderCard();
+  }
+};
+
 renderDecks();
 
 // TODOs for participants:
