@@ -20,6 +20,22 @@
 
     <section id="cardView" class="card-view" style="display:none">
       <h2 id="deckTitle"></h2>
+      <button id="addCardBtn" class="btn">+ Add Card</button>
+      <div id="addCardForm" style="display:none; margin-top: 1rem;">
+        <div class="form-group">
+          <label for="frontText">Front:</label>
+          <textarea id="frontText" rows="3" placeholder="Enter front text"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="backText">Back:</label>
+          <textarea id="backText" rows="3" placeholder="Enter back text"></textarea>
+        </div>
+        <div id="errorMessage" style="color: red; display: none; margin-bottom: 0.5rem;"></div>
+        <div class="form-controls">
+          <button id="saveCardBtn" class="btn">Save Card</button>
+          <button id="cancelCardBtn" class="btn muted">Cancel</button>
+        </div>
+      </div>
       <div id="flashcard" class="flashcard">Click to flip</div>
       <div class="controls">
         <button id="knownBtn" class="btn">I knew it</button>
