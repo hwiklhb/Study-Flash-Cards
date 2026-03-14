@@ -16,6 +16,24 @@
       <h2>Your Decks</h2>
       <div id="deckList" class="deck-list"></div>
       <button id="createDeckBtn" class="btn">+ New Deck</button>
+      
+      <div id="createDeckForm" class="create-deck-form" style="display:none">
+        <h3>Create New Deck</h3>
+        <form id="deckForm">
+          <div class="form-group">
+            <label for="deckTitle">Title *</label>
+            <input type="text" id="deckTitle" required>
+          </div>
+          <div class="form-group">
+            <label for="deckDescription">Description (optional)</label>
+            <textarea id="deckDescription" rows="3"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn">Create Deck</button>
+            <button type="button" id="cancelCreate" class="btn muted">Cancel</button>
+          </div>
+        </form>
+      </div>
     </section>
 
     <section id="cardView" class="card-view" style="display:none">

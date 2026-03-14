@@ -1,7 +1,7 @@
 
 // Minimal flashcards logic + persistence. Expand with TODOs 
 const DEFAULTS = {decks: [
-  {id:'deck1', title:'Spanish Basics', cards:[
+  {id:'deck1', title:'Spanish Basics', description:'Basic Spanish vocabulary for beginners', cards:[
     {id:'c1', front:'Hola', back:'Hello', box:1, nextReview: Date.now()},
     {id:'c2', front:'Gracias', back:'Thank you', box:1, nextReview: Date.now()}
   ]}
@@ -19,7 +19,9 @@ const flashcardEl = document.getElementById('flashcard');
 function renderDecks(){
   deckList.innerHTML = '';
   data.decks.forEach(d=>{
-    const el = document.createElement('div'); el.className='deck'; el.textContent = `${d.title} (${d.cards.length})`;
+    const el = document.createElement('div'); el.className='deck';
+    el.innerHTML = `<strong>${d.title}</strong> (${d.cards.length})`;
+    if(d.description) el.innerHTML += `<br><small>${d.description}</small>`;
     el.onclick = ()=> openDeck(d.id);
     deckList.appendChild(el);
   });
@@ -60,16 +62,31 @@ document.getElementById('backToDecks').onclick = ()=>{
 };
 
 document.getElementById('createDeckBtn').onclick = ()=>{
-  const title = prompt('Deck title:'); if(!title) return;
+  document.getElementById('createDeckForm').style.display = 'block';
+  document.getElementById('deckTitle').focus();
+};
+
+document.getElementById('deckForm').onsubmit = (e)=>{
+  e.preventDefault();
+  const title = document.getElementById('deckTitle').value.trim();
+  const description = document.getElementById('deckDescription').value.trim();
+  if(!title) return;
   const id = 'deck' + Date.now();
-  data.decks.push({id, title, cards:[]});
+  data.decks.push({id, title, description: description || undefined, cards:[]});
   saveData(data); renderDecks();
+  document.getElementById('deckForm').reset();
+  document.getElementById('createDeckForm').style.display = 'none';
+};
+
+document.getElementById('cancelCreate').onclick = ()=>{
+  document.getElementById('deckForm').reset();
+  document.getElementById('createDeckForm').style.display = 'none';
 };
 
 renderDecks();
 
 // TODOs for participants:
-// - Create UI to add/edit/delete cards within a deck.
+// - Create UI to add/edit/delete cards within a deck. (Deck creation UI implemented)
 // - Implement "Due today" filter using card.nextReview.
 // - Implement SM-2 scheduling and session scoring.
 // - Add import/export (JSON) and card tags/search.
