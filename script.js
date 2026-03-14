@@ -1,4 +1,3 @@
-
 // Minimal flashcards logic + persistence. Expand with TODOs 
 const DEFAULTS = {decks: [
   {id:'deck1', title:'Spanish Basics', cards:[
@@ -19,10 +18,55 @@ const flashcardEl = document.getElementById('flashcard');
 function renderDecks(){
   deckList.innerHTML = '';
   data.decks.forEach(d=>{
-    const el = document.createElement('div'); el.className='deck'; el.textContent = `${d.title} (${d.cards.length})`;
-    el.onclick = ()=> openDeck(d.id);
-    deckList.appendChild(el);
+    const deckDiv = document.createElement('div'); 
+    deckDiv.className='deck';
+    
+    const titleSpan = document.createElement('span'); 
+    titleSpan.textContent = `${d.title} (${d.cards.length})`;
+    titleSpan.onclick = ()=> openDeck(d.id);
+    titleSpan.style.cursor = 'pointer';
+    titleSpan.style.flexGrow = '1';
+    
+    const editBtn = document.createElement('button'); 
+    editBtn.textContent = 'Edit'; 
+    editBtn.className = 'btn small';
+    editBtn.onclick = (e)=> { e.stopPropagation(); editDeck(d.id); };
+    
+    const deleteBtn = document.createElement('button'); 
+    deleteBtn.textContent = 'Delete'; 
+    deleteBtn.className = 'btn small muted';
+    deleteBtn.onclick = (e)=> { e.stopPropagation(); deleteDeck(d.id); };
+    
+    deckDiv.appendChild(titleSpan);
+    deckDiv.appendChild(editBtn);
+    deckDiv.appendChild(deleteBtn);
+    deckList.appendChild(deckDiv);
   });
+}
+
+function editDeck(id){
+  const deck = data.decks.find(d=>d.id===id);
+  const newTitle = prompt('New deck title:', deck.title);
+  if(newTitle && newTitle.trim() !== '' && newTitle !== deck.title){
+    deck.title = newTitle.trim();
+    saveData(data);
+    renderDecks();
+    if(currentDeck && currentDeck.id === id){
+      deckTitle.textContent = newTitle.trim();
+    }
+  }
+}
+
+function deleteDeck(id){
+  const deck = data.decks.find(d=>d.id===id);
+  if(confirm(`Are you sure you want to delete the deck "${deck.title}" and all its cards?`)){
+    data.decks = data.decks.filter(d=>d.id !== id);
+    saveData(data);
+    renderDecks();
+    if(currentDeck && currentDeck.id === id){
+      document.getElementById('backToDecks').click();
+    }
+  }
 }
 let currentDeck = null, currentCardIndex = 0, showingFront = true;
 
