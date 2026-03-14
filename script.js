@@ -68,6 +68,49 @@ document.getElementById('createDeckBtn').onclick = ()=>{
 
 renderDecks();
 
+// Keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+  if (currentDeck && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+    switch(e.key) {
+      case ' ':
+        e.preventDefault();
+        showingFront = !showingFront;
+        renderCard();
+        break;
+      case 'k':
+      case 'K':
+        e.preventDefault();
+        const cardK = currentDeck.cards[currentCardIndex];
+        if(cardK){ cardK.box = Math.min((cardK.box||1)+1, 5); cardK.nextReview = Date.now() + (cardK.box * 86400000); saveData(data); }
+        currentCardIndex++; showingFront = true; renderCard();
+        break;
+      case 'u':
+      case 'U':
+        e.preventDefault();
+        const cardU = currentDeck.cards[currentCardIndex];
+        if(cardU){ cardU.box = 1; cardU.nextReview = Date.now() + 3600000; saveData(data); }
+        currentCardIndex++; showingFront = true; renderCard();
+        break;
+      case 'ArrowLeft':
+        e.preventDefault();
+        if (currentCardIndex > 0) {
+          currentCardIndex--;
+          showingFront = true;
+          renderCard();
+        }
+        break;
+      case 'ArrowRight':
+        e.preventDefault();
+        if (currentCardIndex < currentDeck.cards.length) {
+          currentCardIndex++;
+          showingFront = true;
+          renderCard();
+        }
+        break;
+    }
+  }
+});
+
 // TODOs for participants:
 // - Create UI to add/edit/delete cards within a deck.
 // - Implement "Due today" filter using card.nextReview.
