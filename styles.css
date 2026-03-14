@@ -10,4 +10,7 @@ header{padding:1rem;background:linear-gradient(90deg,var(--accent),#8A2BE2);colo
 .controls{margin-top:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap}
 .btn{background:var(--accent);border:none;color:#fff;padding:0.5rem 0.75rem;border-radius:8px;cursor:pointer}
 .btn.muted{background:#ddd;color:#111}
-@media(max-width:800px){.container{grid-template-columns:1fr}}
+.form-group{margin-bottom: 1rem;}
+.form-group label{display: block; margin-bottom: 0.5rem; font-weight: bold;}
+.form-group textarea{width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; resize: vertical;}
+.form-controls{display: flex; gap: 0.5rem; margin-top: 1rem;}

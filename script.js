@@ -66,6 +66,52 @@ document.getElementById('createDeckBtn').onclick = ()=>{
   saveData(data); renderDecks();
 };
 
+// Add card functionality
+document.getElementById('addCardBtn').onclick = ()=>{
+  document.getElementById('addCardForm').style.display = '';
+  document.getElementById('addCardBtn').style.display = 'none';
+  document.getElementById('frontText').focus();
+};
+
+document.getElementById('cancelCardBtn').onclick = ()=>{
+  hideAddCardForm();
+};
+
+document.getElementById('saveCardBtn').onclick = ()=>{
+  const frontText = document.getElementById('frontText').value.trim();
+  const backText = document.getElementById('backText').value.trim();
+  const errorMessage = document.getElementById('errorMessage');
+  
+  if (!frontText || !backText) {
+    errorMessage.textContent = 'Both front and back text are required.';
+    errorMessage.style.display = '';
+    return;
+  }
+  
+  // Create new card
+  const cardId = 'c' + Date.now();
+  const newCard = {
+    id: cardId,
+    front: frontText,
+    back: backText,
+    box: 1,
+    nextReview: Date.now()
+  };
+  
+  currentDeck.cards.push(newCard);
+  saveData(data);
+  renderDecks(); // Update deck count
+  hideAddCardForm();
+};
+
+function hideAddCardForm() {
+  document.getElementById('addCardForm').style.display = 'none';
+  document.getElementById('addCardBtn').style.display = '';
+  document.getElementById('frontText').value = '';
+  document.getElementById('backText').value = '';
+  document.getElementById('errorMessage').style.display = 'none';
+}
+
 renderDecks();
 
 // TODOs for participants:
